@@ -216,7 +216,7 @@
     document.body.classList.remove('is-loading');
     $$('.portrait__art .ring').forEach(r => r.setAttribute('stroke-dashoffset', 0));
     $$('[data-draw], [data-sk], [data-lt]').forEach(r => r.setAttribute('stroke-dashoffset', 0));
-    $$('[data-count]').forEach(n => n.textContent = (+n.dataset.count).toFixed(+(n.dataset.dec || 0)) + (n.dataset.suffix || ''));
+    $$('[data-count]').forEach(n => n.textContent = (n.dataset.sep ? (+n.dataset.count).toLocaleString('en-AU') : (+n.dataset.count).toFixed(+(n.dataset.dec || 0))) + (n.dataset.suffix || ''));
     if (reduce && hasGSAP) { /* still drive art opacity simply */ }
     return;
   }
@@ -272,7 +272,7 @@
     const end = +n.dataset.count, suf = n.dataset.suffix || '', dec = +(n.dataset.dec || 0), o = { v: 0 };
     ScrollTrigger.create({
       trigger: n, start: 'top 90%', once: true,
-      onEnter: () => gsap.to(o, { v: end, duration: end > 100 ? 2.2 : 1.2, ease: 'power3.out', onUpdate: () => { n.textContent = (dec ? o.v.toFixed(dec) : Math.round(o.v)) + suf; } })
+      onEnter: () => gsap.to(o, { v: end, duration: end > 100 ? 2.2 : 1.2, ease: 'power3.out', onUpdate: () => { n.textContent = (dec ? o.v.toFixed(dec) : (n.dataset.sep ? Math.round(o.v).toLocaleString('en-AU') : Math.round(o.v))) + suf; } })
     });
   });
   gsap.from('.stat', { y: 40, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.stats', start: 'top 88%' } });
@@ -295,7 +295,7 @@
   });
   // dim the art behind dense content, bring it back for "Be like water"
   ScrollTrigger.create({
-    trigger: '.files', start: 'top 70%', endTrigger: '.journey', end: 'bottom 40%',
+    trigger: '#data', start: 'top 70%', endTrigger: '.journey', end: 'bottom 40%',
     onToggle: self => window.Art && Art.set({ opacity: self.isActive ? 0.16 : 1 })
   });
   ScrollTrigger.create({

@@ -50,6 +50,47 @@
   addEventListener('resize', () => { clearTimeout(fit._t); fit._t = setTimeout(fit, 120); });
   if (document.fonts) document.fonts.ready.then(fit);
 
+  /* ── 3b. Data lab: host-rating chart, preview pan, live embed ── */
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+  const labSvg = $('.lab__chart svg');
+  if (labSvg) {
+    const x = v => 24 + (v - 4.3) / 0.4 * 352;           // axis 4.30 → 4.70
+    [4.3, 4.4, 4.5, 4.6, 4.7].forEach(v => {
+      sv('line', { x1: x(v), y1: 14, x2: x(v), y2: 160, stroke: 'rgba(201,163,90,.12)', 'stroke-dasharray': '2 4' }, labSvg);
+      sv('text', { x: x(v), y: 178, 'text-anchor': 'middle', class: 'lc-tick' }, labSvg).textContent = v.toFixed(2);
+    });
+    [['Single-listing host · 8,252 listings', 4.65, '#ecd29a'],
+     ['2–5 listings · 6,598 listings', 4.54, '#c9a35a'],
+     ['6+ listings (commercial) · 3,988 listings', 4.42, '#c2412a']].forEach(([label, v, c], i) => {
+      const y = 44 + i * 50;
+      sv('text', { x: 24, y: y - 13, class: 'lc-lab' }, labSvg).textContent = label;
+      sv('line', { x1: x(4.3), y1: y, x2: x(v), y2: y, stroke: c, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'data-bar': '' }, labSvg);
+      sv('circle', { cx: x(v), cy: y, r: 7, fill: c, 'data-dot': '' }, labSvg);
+      sv('circle', { cx: x(v), cy: y, r: 13, fill: 'none', stroke: c, 'stroke-opacity': .35, 'data-dot': '' }, labSvg);
+      sv('text', { x: x(v) + 20, y: y + 7, class: 'lc-val', 'data-val': '' }, labSvg).textContent = v.toFixed(2);
+    });
+  }
+  const screen = $('.lab__screen'), shot = $('.lab__shot');
+  if (screen && shot) {
+    const pan = () => screen.style.setProperty('--pan', Math.min(0, screen.clientHeight - shot.getBoundingClientRect().height) + 'px');
+    shot.complete ? pan() : shot.addEventListener('load', pan);
+    addEventListener('resize', pan);
+    screen.addEventListener('pointerenter', pan);
+  }
+  const tryBtn = $('.lab__try');
+  if (tryBtn) tryBtn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = tryBtn.dataset.src;
+    f.title = 'Barcelona Airbnb Insights, live dashboard';
+    f.loading = 'lazy';
+    screen.classList.add('is-live');
+    screen.closest('.lab__stage').classList.add('is-live');
+    screen.appendChild(f);
+    tryBtn.remove(); shot.remove();
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  });
+
   /* ── 4. Cursor labels: View / Drag / Open / Read ── */
   $$('[data-full]').forEach(n => n.dataset.cursor = 'View');
   $$('.proof__track').forEach(n => n.dataset.cursor = 'Drag');
@@ -125,6 +166,19 @@
   G.from('.logo-loop', { opacity: 0, y: 30, duration: 1.4, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: '.logos', start: 'top 85%' } });
   G.from('.built__card', { y: 50, opacity: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.built', start: 'top 88%' } });
   G.from('.orb', { scale: 0.4, rotate: -90, opacity: 0, duration: 1.4, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.contact', start: 'top 75%' } });
+  if ($('.lab')) {
+    const lab = $('.lab');
+    G.timeline({ scrollTrigger: { trigger: '.lab__grid', start: 'top 78%' } })
+      .from('.lab__browser', { clipPath: 'inset(0 100% 0 0 round 10px)', duration: 1.4, ease: 'expo.inOut' })
+      .from('.lab__float', { y: 80, opacity: 0, rotate: 8, duration: 1.2, ease: 'expo.out' }, 0.7)
+      .from($$('.lab__body > *', lab), { y: 30, opacity: 0, duration: 1, stagger: 0.08, ease: 'expo.out' }, 0.3);
+    G.timeline({ scrollTrigger: { trigger: '.lab__chart', start: 'top 85%' } })
+      .from($$('[data-bar]', lab), { attr: { x2: 24 }, duration: 1.4, stagger: 0.15, ease: 'expo.out' })
+      .from($$('[data-dot]', lab), { attr: { cx: 24 }, opacity: 0, duration: 1.4, stagger: 0.075, ease: 'expo.out' }, 0)
+      .from($$('[data-val]', lab), { opacity: 0, x: -10, duration: 0.8, stagger: 0.15, ease: 'power3.out' }, 0.7);
+    G.to('.lab__float', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.lab__grid', start: 'top bottom', end: 'bottom top', scrub: true } });
+    G.from('.lab__lessons li', { y: 50, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.lab__lessons', start: 'top 85%' } });
+  }
   if (big) G.fromTo(big, { '--reveal': '100%' }, { '--reveal': '0%', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 70%', end: 'max', scrub: 0.6 } });
 
   if (!fine) return; // pointer-driven depth below
