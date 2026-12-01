@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body class="is-loading">
 
@@ -175,57 +175,21 @@
       </div>
     </section>
 
-    <!-- DATA LAB: the Barcelona Airbnb dataset, rebuilt one year later -->
+    <!-- DATA LAB: link to the Barcelona Airbnb dashboard -->
     <section class="lab" id="data" style="--tint: 230, 70, 120">
-      <header class="section-head">
-        <p class="eyebrow">Data lab · MKTG3008 · 18,838 rows</p>
-        <h2 class="split">Same dataset. <em>One year apart.</em></h2>
-        <p class="section-head__lede reveal-up">In 2025 our team of four answered this brief with a 28-slide deck. After my Master of Marketing, I went back to the same Barcelona Airbnb data on my own and rebuilt the answer as one live page that travellers, hosts and Airbnb's platform managers can question for themselves.</p>
-      </header>
-
-      <div class="lab__grid">
-        <div class="lab__stage">
-          <div class="lab__browser">
-            <div class="lab__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">barcelona-airbnb-insights</span></div>
-            <div class="lab__screen">
-              <img class="lab__shot" src="assets/work/bcn-preview.jpg" alt="Barcelona Airbnb Insights dashboard showing the whole city" loading="lazy">
-              <button class="lab__try" type="button" data-src="https://huynhchihao1010-source.github.io/barcelona-airbnb-insights/"><i>▶</i><span>Try it here</span></button>
-            </div>
+      <div class="lab-card">
+        <a class="lab-card__shot" href="https://huynhchihao1010-source.github.io/barcelona-airbnb-insights/" target="_blank" rel="noopener" aria-label="Open the Barcelona Airbnb Insights dashboard">
+          <img src="assets/work/bcn-preview.jpg" alt="Barcelona Airbnb Insights dashboard" loading="lazy">
+        </a>
+        <div class="lab-card__body">
+          <p class="eyebrow">Data lab · Interactive dashboard</p>
+          <h3>Barcelona Airbnb <em>Insights</em></h3>
+          <p>18,838 Barcelona listings, rebuilt from a 28-slide deck into one live page in D3.js. Drag a budget, click any chart to filter, and share the exact view.</p>
+          <div class="lab-card__actions">
+            <a class="btn btn--gold magnetic" href="https://huynhchihao1010-source.github.io/barcelona-airbnb-insights/" target="_blank" rel="noopener"><span>Open the dashboard</span><i>↗</i></a>
+            <a class="btn btn--ghost magnetic" href="https://github.com/huynhchihao1010-source/barcelona-airbnb-insights" target="_blank" rel="noopener"><span>View on GitHub</span><i>↗</i></a>
           </div>
-          <img class="lab__float" src="assets/work/bcn-preview-filtered.jpg" alt="The same dashboard filtered to Gràcia at 50–150 a night, in dark mode" data-full="assets/work/bcn-preview-filtered.jpg" loading="lazy">
         </div>
-
-        <div class="lab__body">
-          <ul class="lab__facts">
-            <li><b data-count="18838" data-sep="1">0</b><span>listings, July 2017</span></li>
-            <li><b data-count="10">0</b><span>districts mapped</span></li>
-            <li><b data-count="3">0</b><span>audiences served</span></li>
-            <li><b>28→<i data-count="1">0</i></b><span>slides to one page</span></li>
-          </ul>
-          <ol class="lab__aud">
-            <li><span class="mono">Travellers</span><b>Drag a budget and every number follows.</b><small>Nou Barris is the cheapest stay, at 21.0 per guest per night.</small></li>
-            <li><span class="mono">Hosts</span><b>Click your district and see where you stand.</b><small>Gràcia at 50–150 a night sits +18 above the city median.</small></li>
-            <li><span class="mono">Platform managers</span><b>See which areas lean on commercial hosts.</b><small>21% of listings belong to hosts running six or more.</small></li>
-          </ol>
-          <figure class="lab__chart">
-            <figcaption class="mono">Do professional hosts rate lower?</figcaption>
-            <svg viewBox="0 0 420 184" role="img" aria-label="Average guest rating: single-listing hosts 4.65, hosts with 2 to 5 listings 4.54, commercial hosts with 6 or more 4.42"></svg>
-          </figure>
-          <div class="lab__actions">
-            <a class="btn btn--gold magnetic" href="https://huynhchihao1010-source.github.io/barcelona-airbnb-insights/" target="_blank" rel="noopener"><span>Open the live dashboard</span><i>↗</i></a>
-            <a class="btn btn--ghost magnetic" href="https://public.tableau.com/app/profile/chi.hao.huynh/viz/BarcelonaAirbnbInsights_17957551338870/BarcelonaAirbnbInsights" target="_blank" rel="noopener"><span>Tableau version</span><i>↗</i></a>
-          </div>
-          <p class="file__role mono">Solo rebuild · D3.js · Tableau · data cleaning · KPI design</p>
-        </div>
-      </div>
-
-      <div class="lab__lessons">
-        <p class="eyebrow">What changed in how I show data</p>
-        <ol>
-          <li><span>01</span><b>One chart, one question.</b><small>If it needs a paragraph beside it, it is the wrong chart.</small></li>
-          <li><span>02</span><b>Colour should carry meaning.</b><small>Decoration is noise.</small></li>
-          <li><span>03</span><b>Let people ask their own questions.</b><small>A good filter beats ten extra slides.</small></li>
-        </ol>
       </div>
     </section>
 
@@ -617,8 +581,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/art.js?v=11"></script>
-  <script src="js/main.js?v=11"></script>
-  <script src="js/fx.js?v=11"></script>
+  <script src="js/art.js?v=12"></script>
+  <script src="js/main.js?v=12"></script>
+  <script src="js/fx.js?v=12"></script>
 </body>
 </html>
